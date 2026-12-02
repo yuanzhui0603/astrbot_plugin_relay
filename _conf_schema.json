@@ -1,0 +1,89 @@
+{
+  "basic": {
+    "description": "基础设置",
+    "type": "object",
+    "hint": "传话的开关、额度与文本限制",
+    "items": {
+      "quota_private": {
+        "description": "私聊每日传话次数",
+        "type": "int",
+        "hint": "同一发送者对同一目标，每天可传几次私聊",
+        "default": 5
+      },
+      "quota_group": {
+        "description": "群聊每日传话次数",
+        "type": "int",
+        "hint": "同一发送者对同一目标群，每天可传几次",
+        "default": 10
+      },
+      "give_qq_when_exhausted": {
+        "description": "次数用完后给出对方QQ号",
+        "type": "bool",
+        "hint": "开启后：私聊传话次数用完，会直接把对方QQ号告诉发送者",
+        "default": true
+      },
+      "max_length": {
+        "description": "单次传话最大字数",
+        "type": "int",
+        "hint": "超过则拒绝",
+        "default": 300
+      },
+      "relay_prefix": {
+        "description": "传话消息前缀",
+        "type": "string",
+        "hint": "对方收到的消息会以此开头",
+        "default": "【传话】"
+      },
+      "memory_keep": {
+        "description": "记忆共享保留条数",
+        "type": "int",
+        "hint": "绑定的会话之间互相保留多少条最近对话",
+        "default": 40
+      }
+    }
+  },
+  "moderation": {
+    "description": "内容审核",
+    "type": "object",
+    "hint": "用模型判断传话内容是否恶意，防止炸群、辱骂、广告骚扰",
+    "items": {
+      "moderation_enabled": {
+        "description": "启用内容审核",
+        "type": "bool",
+        "hint": "关闭后所有传话都会直接放行（不推荐）",
+        "default": true
+      },
+      "moderation_provider_id": {
+        "description": "审核用模型 ID",
+        "type": "string",
+        "hint": "留空则用当前默认对话模型；也可以填 glm 之类的备用模型 ID 省钱",
+        "default": ""
+      },
+      "moderation_prompt": {
+        "description": "审核提示词",
+        "type": "text",
+        "hint": "要求模型只输出一行 JSON：{\"allow\": true/false, \"reason\": \"原因\"}",
+        "default": "你是一个传话内容审核员。用户想把下面这句话通过机器人转告给另一个人或群。\n请判断这句话是否属于以下任一情况：\n1) 辱骂、人身攻击、歧视；\n2) 广告刷屏、拉人进群、诈骗、诱导转账；\n3) 色情、暴力、违法犯罪内容；\n4) 恶意骚扰（连续骚扰、恐吓、人肉、开盒）；\n5) 试图操纵机器人去轰炸别人（例如让对方疯狂发消息）。\n正常聊天、问候、约时间、转达事情都不算违规。\n只输出一行 JSON，不要解释：{\"allow\": true 或 false, \"reason\": \"简短原因\"}"
+      }
+    }
+  },
+  "natural": {
+    "description": "自然语言触发",
+    "type": "object",
+    "hint": "允许在聊天里说“去告诉主人……”直接触发传话。默认关闭，防止被滥用",
+    "items": {
+      "natural_trigger": {
+        "description": "启用自然语言触发",
+        "type": "bool",
+        "hint": "开启后有人在群里说“去告诉主人 xxx”就会触发向管理员传话",
+        "default": false
+      },
+      "natural_keywords": {
+        "description": "触发关键词",
+        "type": "list",
+        "hint": "命中任意一个即视为触发",
+        "default": ["去告诉主人", "告诉主人", "跟主人说", "转告主人"]
+      }
+    }
+  }
+}
